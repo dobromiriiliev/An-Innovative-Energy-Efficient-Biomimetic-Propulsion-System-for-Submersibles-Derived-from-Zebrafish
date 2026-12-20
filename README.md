@@ -1,87 +1,38 @@
-# An Innovative, Energy-Efficient Biomimetic Propulsion System for Submersibles Derived from Zebrafish Electrocardiogram Analysis
+# Zebrafish-inspired propulsion
 
-<p align="center">
-<img src="logbook/media/cad.png" width="50%">
-</p>
+Could the timing of a zebrafish’s neural activity guide a motor underwater? We used recorded synaptic events to vary the speed of a submersible’s motor, simulated water flow around the hull and 3D printed the design.
 
-## Authors
+[**IEEE paper**](https://doi.org/10.1109/UT61067.2025.10947443) · [Project walkthrough](https://dobromiriiliev.github.io/#project-zebrafish) · [Poster](poster/build/Main.pdf) · [Lab notebook](logbook/build/main.pdf)
 
-- Dobromir Iliev [@dobromiriiliev](https://github.com/dobromiriiliev)
-- Ricardo Guardado [@RicardoG2005](https://github.com/RicardoG2005)
-- Anish Goyal [@anishgoyal1108](https://github.com/anishgoyal1108)
+[![A schematic of the hull beside 15 paired propulsion measurements. The modified design used less energy than the control in every listed trial.](docs/visuals/propulsion.svg)](poster/img/Propulsion_Model_Table.png)
 
-## Overview
+Each line pairs the two readings from one trial in the [propulsion table](poster/img/Propulsion_Model_Table.png). The modified design used less energy in **all 15 listed trials**. The figure uses the individual readings and the [poster’s units](poster/img/Propulsion_Model_Benchmark.png). The hull at left is a sketch. The CAD model appears below.
 
-Traditional submersibles lack the integration of neurological control mechanisms. The challenge was to design a more efficient system that mimics the streamlined locomotion of aquatic species for energy-efficient propulsion. We analyzed Zebrafish neurology and fluid dynamics to design a submersible with an optimized hull and highly-efficient biomimetic propulsion system.
+## From neural activity to motor speed
 
-## Background
+We grouped synaptic events by the time they occurred. A Naive Bayes model in MATLAB described their timing, and we used the number of events in a time interval to vary motor speed. One limitation of the model is that it leaves out intervals with no recorded events.
 
-We focused on undulatory swimming, commonly observed in aquatic organisms, such as fish. Our case study revolves around Zebrafish, whose spinal circuits provide key insights into natural propulsion systems. Zebrafish were chosen due to their simple neurology and rhythmic swimming patterns that can occur without sensory input. Understanding this allowed us to develop a biomimetic propulsion system.
+The Raspberry Pi and Arduino Uno handled motor control. An INA219 sensor provided electrical readings for the propulsion tests. The [control diagram](logbook/media/image38.png) shows how the model connects to the hardware.
 
-## Architecture
+## Designing the hull
 
-The optimized submersible has two components: the topological and neurological model.
+We used MATLAB to study water flow around the hull before printing it. The hull and the motor controller address different questions, so we recorded their benchmarks separately.
 
-### Topological Model
+| Hull geometry | Motor control |
+| --- | --- |
+| [![Original CAD view of the hull and reference planes.](logbook/media/image30.png)](logbook/media/image30.png) | [![Propulsion measurements for the control and modified designs by trial.](poster/img/Propulsion_Model_Benchmark.png)](poster/img/Propulsion_Model_Benchmark.png) |
+| [Hull benchmark](poster/img/Topological_Model_Benchmark.png) · [Trial data](poster/img/Topological_Model_Table.png) | [Circuit](logbook/media/image24.png) · [Arduino wiring](logbook/media/image29.png) |
 
-We designed the topological model using principles of **computational fluid dynamics**. The 3D model was initialized by solving the **Navier-Stokes equations**, which represent fluid flow across the x, y, and z dimensions.
+## Research archive
 
-We employed a **bounce-back scheme** to simulate fluid-solid interactions, particularly important when fluid encounters boundaries. Additionally, turbulence was modeled using the **Smagorinsky-Lilly** model, adding stochastic fluctuations to capture more realistic behaviors in turbulent fluid environments.
+The [project paper](paper/Paper.pdf) and [logbook](logbook/build/main.pdf) document the experiments. The later IEEE Underwater Technology paper is [*A Novel Underwater Biomimetic Propulsion System Derived from Zebrafish Neurological Analysis*](https://doi.org/10.1109/UT61067.2025.10947443).
 
-The design incorporated a **priority queue system** to optimize computational efficiency, prioritizing grid points with greater complexity. This allows the model to simulate complex fluid flow interactions while maintaining high efficiency. We utilized MATLAB to conduct the simulations, generated the hull, and then 3D printed the optimized design, as shown below:
+The [synaptic model](analysis/SynapticModel.ipynb), [hull code](analysis/TopologicalModel.py) and [ROS controller sketch](analysis/ROS.py) preserve parts of the prototype. The ROS file still contains a placeholder message package and expects a local data source. Reproducing the hardware experiment requires the original setup.
 
-![](logbook/media/image30.png)
+## Team
 
-### Neurological Model
+[Dobromir Iliev](https://github.com/dobromiriiliev) · [Ricardo Guardado](https://github.com/RicardoG2005) · [Anish Goyal](https://github.com/anishgoyal1108)
 
-Inspired by the synaptic data of Zebrafish, the neurological model governs the propulsion system. The **MATLAB Synaptic Model** implements a **Naive Bayes classifier** trained on synaptic events. This classifier bins synaptic data into Gaussian distributions based on the timing of events, calculating the probability of occurrences within each time bin. However, the model only considers times when events occur, ignoring periods without any events.
+Our project placed second in Robotics and Intelligent Machines at the Georgia Science and Engineering Fair. We thank the Tuan Bui lab for providing the synaptic data and our mentors for supporting the work.
 
-The **Robot Operating System (ROS)** is then employed to control the motor speed of the submersible. Synaptic values, based on the number of occurrences within a given timeframe, are used to dynamically adjust the motor's speed, creating a highly responsive and energy-efficient propulsion system. This biomimetic design replicates the way Zebrafish control their movements.
-
-![](logbook/media/image38.png)
-
-### Circuit Diagram
-
-![](logbook/media/image24.png)
-
-### Arduino Wiring Diagram
-
-![](logbook/media/image29.png)
-
-## Materials
-
-- Raspberry Pi and Arduino Uno for motor control
-- INA219 sensor for power measurement
-- 3D printed submersible hull
-- Stepper motors and motor driver for propulsion
-
-## Results
-
-We conducted a Z-test comparing the energy efficiency of the traditional and biomimetic propulsion systems. Both the propulsion model and topological structure showed significant improvements in energy consumption. The model consumed 0.0545 kWh on average during closed-loop control experiments, outperforming expectations. Our work received 2nd in category for the Georgia Science and Engineering Fair in the "Robotics and Intelligent Machines" category.
-
-### Topological Model Results
-
-![](logbook/media/image2.png)
-
-### Neurological Model Results
-
-![](logbook/media/image11.png)
-
-## Future Work
-
-- Integration of LIDAR for improved underwater mapping
-- Addition of a JeVois camera with a generic object detection model to enhance obstacle detection and environmental awareness, allowing the submersible to autonomously avoid obstacles in real time
-- Creating hulls for a variety of acquatic environments
-- Implementing neurological models for other reticulospinal acquatic organisms
-
-## Further Reading
-
-If you are interested in reading more about this work or reproducing it, please check out the following
-
-- [Logbook](logbook/build/main.pdf)
-- [Final Poster](poster/build/Main.pdf)
-- [Final Paper](paper/Paper.pdf)
-
-## Acknowledgements
-
-We extend our gratitude to the Tuan Bui lab for the synaptic data, and to all our mentors who supported this project.
+[GPL-3.0 license](LICENSE) · [Research portfolio](https://dobromiriiliev.github.io/#research)
