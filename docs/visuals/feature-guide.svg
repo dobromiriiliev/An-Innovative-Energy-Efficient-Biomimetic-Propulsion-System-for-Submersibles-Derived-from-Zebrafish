@@ -1,0 +1,17 @@
+<svg width="960" height="316" viewBox="0 0 960 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Mean energy per trial in kWh</title>
+<desc id="description">The control averaged 0.05903 kWh per trial. The modified design averaged 0.05262 kWh.</desc>
+<defs>
+  <linearGradient id="ocean" x1="0" x2="1" y1="0" y2="0.2"><stop stop-color="#09192e"/><stop offset=".48" stop-color="#102c4b"/><stop offset="1" stop-color="#091c34"/></linearGradient>
+  <pattern id="grid" width="24" height="24" x="0" y="2" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a5dcff" stroke-width="1" opacity=".12"/></pattern>
+</defs>
+<rect width="960" height="316" rx="9" fill="url(#ocean)"/>
+<rect width="960" height="316" rx="9" fill="url(#grid)"/>
+<text x="480.00" y="43.00" text-anchor="middle" font-size="25" font-weight="600" fill="#f3f8ff">Mean energy per trial in kWh</text>
+<text x="242.00" y="129.25" text-anchor="end" font-size="19" font-weight="400" fill="#b6cde7">Control</text>
+<rect x="260" y="114.2" width="559.00" height="16" rx="3" fill="#ffd184"/>
+<text x="831.00" y="129.25" text-anchor="start" font-size="19" font-weight="400" fill="#ffd184">0.059027</text>
+<text x="242.00" y="241.75" text-anchor="end" font-size="19" font-weight="400" fill="#b6cde7">Modified design</text>
+<rect x="260" y="226.8" width="498.34" height="16" rx="3" fill="#58dcfa"/>
+<text x="770.34" y="241.75" text-anchor="start" font-size="19" font-weight="400" fill="#58dcfa">0.052622</text>
+</svg>

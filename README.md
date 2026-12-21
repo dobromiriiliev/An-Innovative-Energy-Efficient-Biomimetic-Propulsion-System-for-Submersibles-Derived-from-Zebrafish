@@ -36,3 +36,23 @@ The [synaptic model](analysis/SynapticModel.ipynb), [hull code](analysis/Topolog
 Our project placed second in Robotics and Intelligent Machines at the Georgia Science and Engineering Fair. We thank the Tuan Bui lab for providing the synaptic data and our mentors for supporting the work.
 
 [GPL-3.0 license](LICENSE) · [Research portfolio](https://dobromiriiliev.github.io/#research)
+
+<!-- dobi-readme:v2 1f269b80b8aaea6c87389c819f21d7bd8bb16005 17ee3719ec97aae7c9d7f55b1811c82362296d6cdeb467dd6dddc2e269713d8d -->
+
+## Feature walkthrough
+
+We tested the motor controller in 15 paired trials. How much energy did the modified design use on average?
+
+[Trial data and analysis](analysis/test.py) · [Research poster](poster/Main.tex) · [Portfolio](https://dobromiriiliev.github.io/)
+
+[![The control averaged 0.05903 kWh per trial. The modified design averaged 0.05262 kWh.](docs/visuals/feature-guide.svg)](analysis/test.py)
+
+The modified design used 10.9% less energy on average across these trials. The bars start at zero.
+
+### How it works
+
+**Pair the readings** · Each control reading has a matching measurement from the modified design. The modified reading is lower in all 15 pairs.
+
+**Compare the means** · The difference between the means is 0.00641 kWh per trial. Dividing that difference by the control mean gives the percentage above.
+
+<!-- /dobi-readme -->
