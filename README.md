@@ -1,12 +1,12 @@
 # Zebrafish-inspired propulsion
 
-Could the timing of a zebrafish’s neural activity guide a motor underwater? We used recorded synaptic events to vary the speed of a submersible’s motor, simulated water flow around the hull and 3D printed the design.
+I co-authored an **IEEE Underwater Technology** paper on a submersible that uses the timing of zebrafish neural activity to control motor speed. Our prototype used **10.9% less energy on average** than the control across 15 paired propulsion trials.
 
-[**IEEE paper**](https://doi.org/10.1109/UT61067.2025.10947443) · [Project walkthrough](https://dobromiriiliev.github.io/#project-zebrafish) · [Poster](poster/build/Main.pdf) · [Lab notebook](logbook/build/main.pdf)
+[**IEEE paper**](https://doi.org/10.1109/UT61067.2025.10947443) · [Trial data and analysis](analysis/test.py) · [Poster](poster/build/Main.pdf) · [Lab notebook](logbook/build/main.pdf) · [Portfolio](https://dobromiriiliev.github.io/#project-zebrafish)
 
 [![A schematic of the hull beside 15 paired propulsion measurements. The modified design used less energy than the control in every listed trial.](docs/visuals/propulsion.svg)](poster/img/Propulsion_Model_Table.png)
 
-Each line pairs the two readings from one trial in the [propulsion table](poster/img/Propulsion_Model_Table.png). The modified design used less energy in **all 15 listed trials**. The figure uses the individual readings and the [poster’s units](poster/img/Propulsion_Model_Benchmark.png). The hull at left is a sketch. The CAD model appears below.
+Each line connects two readings from the [same trial](poster/img/Propulsion_Model_Table.png). Mean energy use fell from **0.05903 to 0.05262 kWh**. The modified design used less energy in all 15 pairs. These measurements cover the propulsion test only. We evaluated hull geometry separately.
 
 ## From neural activity to motor speed
 
@@ -16,7 +16,7 @@ The Raspberry Pi and Arduino Uno handled motor control. An INA219 sensor provide
 
 ## Designing the hull
 
-We used MATLAB to study water flow around the hull before printing it. The hull and the motor controller address different questions, so we recorded their benchmarks separately.
+We simulated water flow around the hull in MATLAB before 3D printing it. The CAD view below shows the geometry behind the sketch above.
 
 | Hull geometry | Motor control |
 | --- | --- |
